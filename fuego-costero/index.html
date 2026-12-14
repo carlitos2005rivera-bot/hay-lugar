@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fuego Costero · Menú</title>
+<meta name="description" content="Menú de Fuego Costero en Ruiz, Nayarit: camarón por medio kilo, sopa de jaiba y hot dogs. Pedidos al 323 116 1301. Servicio a domicilio gratis.">
+<meta name="theme-color" content="#0d0b0a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fuego Costero · Menú Futbolero">
+<meta property="og:description" content="Camarón ½ kilo, sopa de jaiba y hot dogs. Pedidos 323 116 1301 · Envío gratis en Ruiz, Nayarit.">
+<meta property="og:image" content="https://carlitos2005rivera-bot.github.io/hay-lugar/fuego-costero/vista-previa.png">
+<meta property="og:url" content="https://carlitos2005rivera-bot.github.io/hay-lugar/fuego-costero/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fuentes/oswald.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: 'Oswald';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('fuentes/oswald.woff2') format('woff2');
+  }
+
+  :root {
+    --fondo: #0d0b0a;
+    --tarjeta: #171311;
+    --borde: #2b231e;
+    --crema: #f7ead2;
+    --tenue: #b8a892;
+    --naranja: #ff8a1f;
+    --rojo: #e8471c;
+    --oro: #ffc15a;
+    --turquesa: #3fc9c1;
+    --whatsapp: #25d366;
+    --titulos: 'Oswald', 'Arial Narrow', 'Roboto Condensed', sans-serif-condensed, Impact, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--fondo);
+    color: var(--crema);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.4;
+    overflow-x: hidden;
+  }
+
+  /* Brillo de fuego en las orillas, como el cartel */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 40% at 0% 0%, rgba(232, 71, 28, .45), transparent 70%),
+      radial-gradient(60% 40% at 100% 0%, rgba(255, 138, 31, .38), transparent 70%),
+      radial-gradient(70% 30% at 0% 100%, rgba(232, 71, 28, .28), transparent 70%),
+      radial-gradient(70% 30% at 100% 100%, rgba(63, 201, 193, .18), transparent 70%);
+    animation: brasa 5s ease-in-out infinite alternate;
+  }
+  @keyframes brasa {
+    from { opacity: .85; }
+    to   { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body::before { animation: none; }
+  }
+
+  main {
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: max(1.75rem, env(safe-area-inset-top)) 1.1rem calc(2rem + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- Encabezado ---------- */
+  header { text-align: center; }
+
+  h1 {
+    margin: 0;
+    font-family: var(--titulos);
+    font-weight: 700;
+    font-size: clamp(2.7rem, 15vw, 3.9rem);
+    line-height: 1;
+    letter-spacing: .01em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, var(--oro) 0%, var(--naranja) 45%, var(--rojo) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 12px rgba(255, 110, 20, .35));
+  }
+
+  .subtitulo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    margin: .5rem 0 0;
+    font-family: var(--titulos);
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--turquesa);
+  }
+  .ola { width: 2.6rem; height: .7rem; flex: none; }
+
+  .datos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .45rem;
+    margin: 1.1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .datos li {
+    padding: .35rem .75rem;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    background: rgba(23, 19, 17, .8);
+    font-size: .88rem;
+    color: var(--crema);
+    white-space: nowrap;
+  }
+  .datos .gratis {
+    border-color: rgba(63, 201, 193, .5);
+    color: var(--turquesa);
+    font-weight: 600;
+  }
+
+  /* ---------- Secciones del menú ---------- */
+  .seccion {
+    margin-top: 1.5rem;
+    padding: 1.15rem 1.1rem .6rem;
+    border: 1px solid var(--borde);
+    border-radius: 1.1rem;
+    background: linear-gradient(180deg, rgba(30, 24, 21, .92), rgba(20, 16, 14, .92));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  }
+
+  .seccion h2 {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin: 0 0 .35rem;
+    font-family: var(--titulos);
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--naranja);
+  }
+  .icono {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    flex: none;
+    border-radius: 50%;
+    background: rgba(63, 201, 193, .14);
+    border: 1px solid rgba(63, 201, 193, .45);
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+  .nota {
+    margin: 0 0 .3rem;
+    padding-left: 3.25rem;
+    font-size: .88rem;
+    color: var(--tenue);
+  }
+
+  .platillos { margin: 0; padding: 0; list-style: none; }
+  .platillo {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    padding: .62rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+    font-family: var(--titulos);
+    font-size: 1.32rem;
+    font-weight: 500;
+  }
+  .platillo:last-child { border-bottom: 0; }
+  .platillo .nombre { flex: 0 1 auto; }
+  .platillo .puntos {
+    flex: 1 1 1rem;
+    min-width: 1rem;
+    border-bottom: 2px dotted rgba(247, 234, 210, .22);
+    transform: translateY(-.3em);
+  }
+  .platillo .precio {
+    flex: none;
+    font-weight: 700;
+    color: var(--oro);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Sopa de jaiba: un solo platillo, destacado */
+  .destacado {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-top: 1.5rem;
+    padding: 1rem 1.1rem;
+    border-radius: 1.1rem;
+    border: 1px solid rgba(255, 138, 31, .45);
+    background: linear-gradient(90deg, rgba(232, 71, 28, .22), rgba(255, 138, 31, .08));
+    font-family: var(--titulos);
+  }
+  .destacado .nombre {
+    flex: 1;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .destacado .precio {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--oro);
+  }
+
+  /* ---------- Pedidos ---------- */
+  .pedidos {
+    margin-top: 1.75rem;
+    padding: 1.3rem 1.1rem;
+    border-radius: 1.1rem;
+    border: 1px solid rgba(63, 201, 193, .45);
+    background: rgba(17, 32, 31, .75);
+    text-align: center;
+  }
+  .pedidos h2 {
+    margin: 0;
+    font-family: var(--titulos);
+    font-weight: 700;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    color: var(--turquesa);
+  }
+  .telefono {
+    margin: .15rem 0 1rem;
+    font-family: var(--titulos);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+  }
+  .botones { display: grid; gap: .65rem; }
+  .boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    min-height: 3.3rem;
+    padding: .8rem 1rem;
+    border-radius: .85rem;
+    font-weight: 700;
+    font-size: 1.08rem;
+    text-decoration: none;
+    color: #10130f;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .1s ease, filter .15s ease;
+  }
+  .boton:active { transform: scale(.98); }
+  .boton:hover { filter: brightness(1.07); }
+  .boton:focus-visible { outline: 3px solid var(--crema); outline-offset: 3px; }
+  .boton svg { width: 1.35rem; height: 1.35rem; flex: none; }
+  .boton.whatsapp { background: var(--whatsapp); }
+  .boton.llamar { background: linear-gradient(90deg, var(--naranja), var(--rojo)); color: #fff; }
+
+  .envio {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: .4rem .9rem;
+    border-radius: 999px;
+    background: var(--turquesa);
+    color: #062120;
+    font-weight: 700;
+    font-size: .95rem;
+  }
+
+  footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: .9rem;
+    color: var(--tenue);
+  }
+  footer .olas { display: block; width: 100%; height: 1.6rem; margin-bottom: .75rem; }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <h1>Fuego Costero</h1>
+    <p class="subtitulo">
+      <svg class="ola" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5q5-5 10 0t10 0 10 0 10 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      Menú Futbolero
+      <svg class="ola" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5q5-5 10 0t10 0 10 0 10 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </p>
+    <ul class="datos">
+      <li>📍 Ruiz, Nayarit</li>
+      <li>🕛 12 PM a 11 PM</li>
+      <li class="gratis">🛵 Envío GRATIS</li>
+    </ul>
+  </header>
+
+  <section class="seccion" aria-labelledby="camaron">
+    <h2 id="camaron"><span class="icono" aria-hidden="true">🦐</span>Camarón ½ kilo</h2>
+    <ul class="platillos">
+      <li class="platillo"><span class="nombre">A la Mantequilla</span><span class="puntos"></span><span class="precio">$220</span></li>
+      <li class="platillo"><span class="nombre">A la Cucaracha</span><span class="puntos"></span><span class="precio">$220</span></li>
+      <li class="platillo"><span class="nombre">Al Ajo</span><span class="puntos"></span><span class="precio">$220</span></li>
+      <li class="platillo"><span class="nombre">Ensalada de Camarón</span><span class="puntos"></span><span class="precio">$220</span></li>
+      <li class="platillo"><span class="nombre">Aguachile</span><span class="puntos"></span><span class="precio">$220</span></li>
+      <li class="platillo"><span class="nombre">A la Diabla</span><span class="puntos"></span><span class="precio">$220</span></li>
+    </ul>
+  </section>
+
+  <div class="destacado">
+    <span class="icono" aria-hidden="true">🦀</span>
+    <span class="nombre">Sopa de Jaiba</span>
+    <span class="precio">$120</span>
+  </div>
+
+  <section class="seccion" aria-labelledby="hotdogs">
+    <h2 id="hotdogs"><span class="icono" aria-hidden="true">🌭</span>Hot Dogs</h2>
+    <ul class="platillos">
+      <li class="platillo"><span class="nombre">Sencillo</span><span class="puntos"></span><span class="precio">$35</span></li>
+      <li class="platillo"><span class="nombre">Especial</span><span class="puntos"></span><span class="precio">$50</span></li>
+      <li class="platillo"><span class="nombre">Asadero</span><span class="puntos"></span><span class="precio">$50</span></li>
+      <li class="platillo"><span class="nombre">Dogo Vikingo</span><span class="puntos"></span><span class="precio">$60</span></li>
+    </ul>
+  </section>
+
+  <section class="pedidos" aria-labelledby="pide">
+    <h2 id="pide">Haz tu pedido</h2>
+    <p class="telefono">323 116 1301</p>
+    <div class="botones">
+      <a class="boton whatsapp" href="https://wa.me/523231161301?text=Hola%2C%20quiero%20hacer%20un%20pedido%20de%20Fuego%20Costero">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Pedir por WhatsApp
+      </a>
+      <a class="boton llamar" href="tel:+523231161301">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+        Llamar ahora
+      </a>
+    </div>
+    <span class="envio">🛵 Servicio a domicilio GRATIS</span>
+  </section>
+
+  <footer>
+    <svg class="olas" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 8q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#3fc9c1" stroke-width="2" opacity=".7"/>
+    </svg>
+    Fuego Costero · Ruiz, Nayarit · 12 PM a 11 PM
+  </footer>
+
+</main>
+</body>
+</html>
